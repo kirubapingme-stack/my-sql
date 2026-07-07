@@ -1,0 +1,51 @@
+create database levi;
+use levi;
+create table eran(id int primary key, name varchar(20),dept char(10),marks int,city varchar(20));
+insert into eran values(1,"eriwn","it",55,"krishnagiri");
+insert into eran values(2,"ram","cse",45,"chennai");
+insert into eran values(3,"raj","eee",85,"Mumbai");
+select*from eran;
+update eran set city="rameshwaram";
+set sql_safe_updates=0;
+update eran set city=if(dept="it","chennai","banglore");
+insert into eran values(4,"uai","areo",65,"hosur");
+insert into eran values(5,"janu","ece",55,"padur");
+update eran set dept="ece" where id in(1,4,2);
+update eran set marks=100 where name="janu";
+update eran set marks = case
+when name='uai' then 45
+when name='ram' then 60
+when name='raj' then 67
+else marks
+end;
+insert into eran values(6,"boo","it",88,"navalur");
+insert into eran values(7,"yahoo","csc",55,"pondy");
+alter table eran add column notdmkk varchar(20);
+update eran set notdmkk = case
+WHEN marks = 90 THEN 'S'
+WHEN marks > 80 THEN 'A'
+WHEN marks > 69 THEN 'B'
+WHEN marks < 50 THEN 'F'
+ELSE 'Pass'
+end;
+select*from eran;
+update eran set marks= if(dept in ("eee","ece") or city="hosur",100, 45);
+update eran set marks= if(dept in ("eee","ece") and city="hosur",100, marks);
+update eran set dept ="aero" where marks between 40 and 47;
+update eran set dept= substring(dept,1,3);
+alter table eran add column 1stname varchar(20);
+update eran set 1stname=concat(name,"beem");
+update eran set 1stname=" ";
+update eran set 1stname=concat(name,"beem") where name in ("erwin","ram","raj");
+update eran set city=replace(city,"banglore","vellore");
+update eran set marks=replace(marks,45,65);
+update eran set marks=if(city in ("vellore","pondy","padur"), 67,marks);
+select*from eran;
+alter table eran add column dob date;
+update eran set dob= if(dept="aer",curdate(),"1999-09-19");
+update eran set dept="mech" where name like"e%"or name like"b%";
+UPDATE eran  SET dob = DATE_ADD(dob, INTERVAL 7 DAY)  WHERE id = 1 and 3; 
+update eran set marks= null where dept="ece";
+update eran set marks =ifnull(marks,40);
+
+
